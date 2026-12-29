@@ -18,7 +18,7 @@ After training, the notebook corrects the **output layer bias** to preserve the 
 
 Every 0.05 seconds, the controller uses the network to predict the next 2 seconds of motion. It chooses a sequence of forces that raises the pendulum while penalizing cart displacement and control effort. The optimization limits force to ±3 N and predicted cart position to ±0.25 m.
 
-The cart applies the first force, then the controller repeats the calculation using the updated state. The notebook plots the motion and control force and displays an interactive animation.
+The controller applies only the first force in the optimal sequence to the cart for 0.05 seconds. It then solves the optimization problem again using the updated state. The notebook plots the motion and control force and displays an interactive animation.
 
 ## Run the simulation
 
